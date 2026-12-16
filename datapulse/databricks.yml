@@ -1,0 +1,31 @@
+# Declarative Automation Bundle configuration, more info here: https://docs.databricks.com/en/dev-tools/bundles/settings.html
+bundle:
+  name: "datapulse"
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+sync:
+  paths:
+    - ..
+
+targets:
+  # The 'dev' target, for development purposes. This target is the default.
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-7405605153292495.15.azuredatabricks.net
+
+  # The 'prod' target, used for production deployment.
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-7405608021417262.2.azuredatabricks.net/
+      # We always use /Users/prachethanreddy01@gmail.com for all resources to make sure we only have a single copy.
+      root_path: /Users/prachethanreddy01@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    run_as:
+      # This runs as prachethanreddy01@gmail.com in production. We could also use a service principal here,
+      # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
+      user_name: prachethanreddy01@gmail.com

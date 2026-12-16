@@ -1,0 +1,24 @@
+resources:
+  jobs:
+    etl:
+      name: etl
+      tasks:
+        - task_key: file_manifest
+          notebook_task:
+            notebook_path: ../../customer-sales-project/00_setup/file_manifest.ipynb
+            source: WORKSPACE
+        - task_key: google_ads_campaigns-bronze
+          depends_on:
+            - task_key: file_manifest
+          notebook_task:
+            notebook_path: ../../customer-sales-project/02_bronze/Universal_Bronze_Ingestion.ipynb
+            source: WORKSPACE
+        - task_key: google_ads_campaigns-silver
+          depends_on:
+            - task_key: google_ads_campaigns-bronze
+          notebook_task:
+            notebook_path: ../../customer-sales-project/03_silver/Metadata/07_universal_silver_processing_watermark.ipynb
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
